@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#351b17">
+<title>Un dulce secreto para Andrea 🍫</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --choco: #351b17;
+  --dark: #21100e;
+  --brown: #704333;
+  --gold: #d9ad70;
+  --pink: #f5dce5;
+  --cream: #fff6ef;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  font-family: 'Montserrat', sans-serif;
+  background:
+    radial-gradient(ellipse at top, #744637 0%, transparent 65%),
+    linear-gradient(145deg, #21100e, #49251f 55%, #271411);
+  color: var(--cream);
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  color: var(--gold);
+  opacity: 0;
+  animation: sparkle 5s infinite;
+}
+
+@keyframes sparkle {
+  0%,100% { opacity: 0; transform: scale(.5); }
+  50% { opacity: .8; transform: scale(1.3); }
+}
+
+main {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.brand {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+h1, h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(45px, 12vw, 66px);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: 38px;
+  color: #a36d62;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #e2c5b6;
+  font-size: 12px;
+  line-height: 2;
+  max-width: 320px;
+  margin: auto;
+}
+
+.heart {
+  color: #e8a9bb;
+}
+
+/* CHOCOLATE 3D */
+
+.chocolate-scene {
+  height: 205px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 800px;
+  margin: 30px 0 20px;
+}
+
+.chocolate {
+  position: relative;
+  width: 210px;
+  height: 125px;
+  display: flex;
+  filter: drop-shadow(0 18px 15px rgba(0,0,0,.4));
+}
+
+.choco-half {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(145deg,#a36a43,#60321f 45%,#35180f);
+  border: 2px solid #b17b4e;
+  transition: transform 1.5s cubic-bezier(.2,.8,.2,1);
+  overflow: hidden;
+}
+
+.choco-half.left {
+  border-radius: 12px 2px 2px 12px;
+  transform-origin: left center;
+}
+
+.choco-half.right {
+  border-radius: 2px 12px 12px 2px;
+  transform-origin: right center;
+}
+
+.choco-half::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(235,190,135,.45);
+  border-radius: 5px;
+}
+
+.choco-half::after {
+  content: "✧";
+  color: #d6aa70;
+  position: absolute;
+  top: 36%;
+  font-size: 30px;
+  width: 100%;
+  text-align: center;
+}
+
+.choco-half.left::after { left: 0; }
+.choco-half.right::after { right: 0; }
+
+.chocolate.open .left {
+  transform: rotateY(-115deg) translateX(-15px);
+}
+
+.chocolate.open .right {
+  transform: rotateY(115deg) translateX(15px);
+}
+
+.choco-center {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,#ffe6bb,#d7a16a 55%,#9c573b);
+  box-shadow: 0 0 35px rgba(238,183,128,.7);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  transition: transform 1s .4s;
+  z-index: -1;
+}
+
+.chocolate.open .choco-center {
+  transform: translate(-50%,-50%) scale(1);
+}
+
+.hazelnut {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  font-size: 38px;
+  transition: transform .7s .8s;
+}
+
+.chocolate.open .hazelnut {
+  transform: translate(-50%,-50%) scale(1);
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  background: linear-gradient(110deg,#c18a5b,#e3bc85);
+  color: #351b17;
+  padding: 15px 27px;
+  border-radius: 40px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: .3s;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(217,173,112,.25);
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: default;
+  transform: none;
+}
+
+.small-note {
+  margin-top: 27px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #c39c88;
+}
+
+/* MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(16,7,6,.78);
+  backdrop-filter: blur(9px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .4s;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  padding: 35px 25px;
+  border: 1px solid #dfb77d;
+  border-radius: 15px;
+  text-align: center;
+  color: #684a42;
+  background:
+    radial-gradient(circle at top right,#fff4ee,transparent 60%),
+    linear-gradient(145deg,#fffaf5,#f5dce5);
+  box-shadow: 0 20px 80px rgba(0,0,0,.5);
+  transform: translateY(40px) scale(.85);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal.show .card {
+  transform: translateY(0) scale(1);
+}
+
+.close {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  border: none;
+  background: none;
+  font-size: 23px;
+  color: #99756c;
+  cursor: pointer;
+}
+
+.card-icon {
+  font-size: 43px;
+  margin: 8px 0 15px;
+}
+
+.card h2 {
+  font-size: 36px;
+}
+
+.card p {
+  font-size: 12px;
+  line-height: 2;
+  color: #785e56;
+  margin-top: 12px;
+}
+
+.card .btn {
+  margin-top: 25px;
+  padding: 14px 20px;
+  font-size: 9px;
+}
+
+/* FINAL */
+
+.final-heart {
+  font-size: 50px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+.footer {
+  color: #c5a28c;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 40px;
+}
+@media(max-width:380px) {
+  .card { padding: 30px 18px; }
+  h1 { font-size: 48px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<main>
+  <div class="container">
+
+    <div class="brand">Un dulce secreto · Edición especial</div>
+
+    <h1>Hola, Andrea <span class="heart">♡</span></h1>
+
+    <p class="subtitle">
+      Parece que este chocolate guarda algo
+      más que un delicioso sabor...
+    </p>
+
+    <div class="chocolate-scene">
+      <div class="chocolate" id="chocolate">
+        <div class="choco-center"></div>
+        <div class="choco-half left"></div>
+        <div class="choco-half right"></div>
+        <div class="hazelnut">🌰</div>
+      </div>
+    </div>
+
+    <p class="subtitle" id="instruction">
+      Hay una pequeña sorpresa esperándote.
+    </p>
+
+    
+
+    <button class="btn" id="openBtn" onclick="openChocolate()">
+      Abrir mi chocolate 🍫
+    </button>
+
+    <div class="footer">
+      PREPARADO CON UN POQUITO DE CARIÑO
+    </div>
+
+  </div>
+</main>
+
+<!-- PRIMERA TARJETA -->
+
+<div class="modal" id="modal1">
+  <div class="card">
+    <button class="close" onclick="closeModal('modal1')">×</button>
+    <div class="card-icon">🍫</div>
+    <div class="brand">Sorpresa desbloqueada</div>
+    <h2>¡Lo encontraste!</h2>
+    <p>
+      Dicen que la felicidad viene en pequeños
+      detalles... y hoy quería que uno de ellos
+      fuera para ti.
+    </p>
+    <p>
+      Pero espera, todavía hay algo más. ♡
+    </p>
+    <button class="btn" onclick="showModal('modal2','modal1')">
+      Continuar ✨
+    </button>
+  </div>
+</div>
+
+<!-- SEGUNDA TARJETA -->
+
+<div class="modal" id="modal2">
+  <div class="card">
+    <button class="close" onclick="closeModal('modal2')">×</button>
+    <div class="card-icon">🌷</div>
+    <div class="brand">Un detalle para ti</div>
+    <h2>Andrea...</h2>
+    <p>
+      Entre tantas personas y tantos momentos,
+      hay sonrisas que se quedan en la memoria.
+    </p>
+    <p>
+      Y la tuya tiene algo que la hace
+      especialmente bonita.
+    </p>
+    <button class="btn" onclick="showModal('modal3','modal2')">
+      Tengo otra sorpresa 💗
+    </button>
+  </div>
+</div>
+
+<!-- TERCERA TARJETA -->
+
+<div class="modal" id="modal3">
+  <div class="card">
+    <button class="close" onclick="closeModal('modal3')">×</button>
+    <div class="card-icon">💌</div>
+    <div class="brand">El ingrediente secreto</div>
+    <h2>Un pequeño mensaje</h2>
+    <p>
+      No quería dejar pasar la oportunidad
+      de regalarte algo diferente.
+    </p>
+    <p>
+      Espero que este detalle te saque una sonrisa,
+      porque saber que sonríes ya hace que todo esto
+      haya valido la pena. Al igual que eres el vizzio
+      de tus peques, esa sonrisa tuya es la mía. ♡
+    </p>
+    <button class="btn" onclick="showModal('modal4','modal3')">
+      Descubrir el final ♡
+    </button>
+  </div>
+</div>
+
+<!-- TARJETA FINAL -->
+
+<div class="modal" id="modal4">
+  <div class="card">
+    <button class="close" onclick="closeModal('modal4')">×</button>
+    <div class="final-heart">💗</div>
+    <div class="brand">Para la psicologa con el mejor corazon del mundo. ♡</div>
+    <h2>Hecho con cariño.</h2>
+    <p>
+      Porque hay chocolates que se disfrutan
+      por su sabor, y detalles que se recuerdan
+      por cómo nos hacen sentir.
+    </p>
+    <p>
+      Que nunca te falten motivos para sonreír.
+    </p>
+    <div style="font-family:'Cormorant Garamond';font-size:25px;font-style:italic;margin-top:20px;color:#ad7786">
+      Para ti, Andrea. ♡
+    </div>
+    <button class="btn" onclick="closeModal('modal4')">
+      Guardar esta sonrisa ✨
+    </button>
+  </div>
+</div>
+
+<script>
+
+// DESTELLOS DORADOS
+const particles = document.getElementById('particles');
+
+for(let i=0; i<40; i++){
+  const p = document.createElement('span');
+  p.className = 'particle';
+  p.textContent = '✦';
+  p.style.left = Math.random()*100+'%';
+  p.style.top = Math.random()*100+'%';
+  p.style.fontSize = (8+Math.random()*13)+'px';
+  p.style.animationDelay = Math.random()*5+'s';
+  particles.appendChild(p);
+}
+
+// ABRIR CHOCOLATE
+let opened = false;
+
+function openChocolate(){
+  if(opened) return;
+
+  opened = true;
+
+  const chocolate = document.getElementById('chocolate');
+  const btn = document.getElementById('openBtn');
+  const instruction = document.getElementById('instruction');
+
+  chocolate.classList.add('open');
+  btn.disabled = true;
+  btn.textContent = 'Descubriendo tu sorpresa...';
+  instruction.textContent = 'Un dulce secreto está por revelarse...';
+
+  setTimeout(()=>{
+    showModal('modal1');
+    btn.textContent = 'Chocolate abierto ♡';
+  },1900);
+}
+
+// ABRIR TARJETAS
+function showModal(id,previous){
+  if(previous){
+    document.getElementById(previous).classList.remove('show');
+  }
+
+  document.getElementById(id).classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+// CERRAR TARJETAS
+function closeModal(id){
+  document.getElementById(id).classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// CERRAR AL TOCAR EL FONDO
+document.querySelectorAll('.modal').forEach(modal=>{
+  modal.addEventListener('click',e=>{
+    if(e.target === modal){
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// CERRAR CON ESCAPE
+document.addEventListener('keydown',e=>{
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.modal.show').forEach(m=>{
+      m.classList.remove('show');
+    });
+    document.body.style.overflow = '';
+  }
+});
+
+
+// Música local: intenta iniciar al abrir la página.
+// Si el navegador bloquea el autoplay con sonido, empieza en la primera interacción.
+const bgMusic = document.getElementById('bgMusic');
+if (bgMusic) {
+  bgMusic.volume = 0.7;
+
+  const startMusic = () => {
+    if (!bgMusic.paused) return;
+    bgMusic.play().catch(() => {});
+  };
+
+  window.addEventListener('load', startMusic, { once: true });
+  document.addEventListener('pointerdown', startMusic, { once: true });
+  document.addEventListener('keydown', startMusic, { once: true });
+}
+
+</script>
+
+<audio id="bgMusic" src="M.A.I.mp3" autoplay preload="auto" playsinline></audio>
+</body>
+</html>
